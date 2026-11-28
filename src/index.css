@@ -49,3 +49,33 @@ body { background: var(--color-ivory); color: var(--color-cocoa); font-family: v
   .card-lux:hover { transform: none; }
   .img-zoom:hover img { transform: none; }
 }
+
+/* Developer signature (theme-mapped: gold -> champagne on the cocoa footer) */
+.dev-credit {
+  --dc-accent: var(--color-gold);
+  --dc-accent-2: var(--color-champagne);
+  --dc-muted: color-mix(in srgb, var(--color-ivory) 60%, transparent);
+  direction: ltr;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 4px; text-align: center; margin-top: 32px; color: var(--dc-muted);
+}
+.dev-credit__label {
+  font-family: "Inter", sans-serif; font-size: 10.5px; font-weight: 500;
+  letter-spacing: 0.32em; text-transform: uppercase;
+}
+.dev-credit__link { display: inline-flex; flex-direction: column; align-items: center; text-decoration: none; color: inherit; }
+.dev-credit__name {
+  font-family: "Great Vibes", "Playfair Display", cursive;
+  font-size: 38px; line-height: 1.1; padding-inline: 6px;
+  background: linear-gradient(90deg, var(--dc-accent), var(--dc-accent-2));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.dev-credit__url {
+  font-family: "Playfair Display", serif; font-style: italic;
+  font-size: 13px; letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--dc-accent); padding-bottom: 1px;
+  transition: opacity .2s;
+}
+.dev-credit__link:hover .dev-credit__url { opacity: .7; }
+@media (max-width: 480px) { .dev-credit__name { font-size: 32px; } }

@@ -6,6 +6,7 @@ import { useCart } from '../app/CartContext';
 import { t } from '../lib/i18n';
 import { Logo } from './Logo';
 import { WhatsAppButton } from './WhatsAppButton';
+import { DevCredit } from './DevCredit';
 import { siteConfig } from '../lib/siteConfig';
 
 const WA_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER ?? '201000000000';
@@ -112,8 +113,9 @@ export function Footer() {
           <p className="text-xs text-ivory/50 mt-2">{locale === 'ar' ? siteConfig.addressAr : siteConfig.addressEn}</p>
         </div>
       </div>
-      <div className="border-t border-ivory/15 text-center text-xs py-4 text-ivory/60">
+      <div className="border-t border-ivory/15 text-center text-xs pt-4 pb-8 text-ivory/60">
         © {new Date().getFullYear()} {locale === 'ar' ? 'العقاد' : 'AL AGGAD'} — {t(locale, 'footer_rights')}
+        <DevCredit />
       </div>
     </footer>
   );
